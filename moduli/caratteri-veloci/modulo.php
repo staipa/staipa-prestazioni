@@ -12,7 +12,7 @@ if (!defined('ABSPATH')) exit;
 class StaipaCaratteriVeloci {
 
     /**
-     * Valore predefinito dell'elenco (modificabile in Impostazioni → Staipa Prestazioni).
+     * Valore predefinito dell'elenco (modificabile in Staipa → Prestazioni).
      * Caratteri da scaricare subito: quello del titolo principale (Oswald Bold)
      * e quello del testo (Roboto Regular). Percorsi relativi alla cartella del tema.
      * Meglio pochi: ogni preload toglie banda al resto della pagina.

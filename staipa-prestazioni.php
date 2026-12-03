@@ -1,8 +1,8 @@
 <?php
 /**
  * Plugin Name: Staipa Prestazioni
- * Description: Rende il sito più leggero e veloce, una funzione per interruttore: caratteri che non bloccano il testo, CSS e JavaScript dei plugin solo dove servono e, se hai i plugin a cui si appoggiano, MathJax solo dove serve, banner dei cookie che funziona con la cache e svuotamento programmato della cache. Impostazioni e guida in Impostazioni → Staipa Prestazioni.
- * Version: 1.1
+ * Description: Rende il sito più leggero e veloce, una funzione per interruttore: caratteri che non bloccano il testo, CSS e JavaScript dei plugin solo dove servono e, se hai i plugin a cui si appoggiano, MathJax solo dove serve, banner dei cookie che funziona con la cache e svuotamento programmato della cache. Impostazioni e guida in Staipa → Prestazioni.
+ * Version: 1.2
  * Author: Stefano Giolo
  * Author URI: https://www.stefanogiolo.it
  * License: GPLv2 or later
@@ -16,6 +16,8 @@
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
+
+require_once __DIR__ . '/staipa-menu.php';
 
 final class Staipa_Prestazioni {
 
@@ -207,7 +209,7 @@ final class Staipa_Prestazioni {
 	}
 
 	public static function menu() {
-		add_options_page( 'Staipa Prestazioni', 'Staipa Prestazioni', 'manage_options', self::PAGE, array( __CLASS__, 'pagina' ) );
+		Staipa_Menu::pagina( 'Staipa Prestazioni', 'Prestazioni', 'manage_options', self::PAGE, array( __CLASS__, 'pagina' ), 20 );
 	}
 
 	public static function registra() {
@@ -265,7 +267,7 @@ final class Staipa_Prestazioni {
 	}
 
 	public static function url() {
-		return admin_url( 'options-general.php?page=' . self::PAGE );
+		return admin_url( 'admin.php?page=' . self::PAGE );
 	}
 
 	private static function tema_a_blocchi() {

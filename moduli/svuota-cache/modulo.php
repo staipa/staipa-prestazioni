@@ -20,7 +20,7 @@ class StaipaFastestCacheScheduler {
     public function __construct() {
         add_action(self::HOOK, [$this, 'clear_cache']);
 
-        // La pagina delle impostazioni ora è dentro Impostazioni → Staipa Prestazioni.
+        // La pagina delle impostazioni ora è dentro Staipa → Prestazioni.
         add_action('admin_init', [$this, 'register_settings']);
         add_action('admin_init', [$this, 'maybe_upgrade_or_heal']);
 
@@ -124,13 +124,7 @@ class StaipaFastestCacheScheduler {
      * ------------------------------------------------------------------ */
 
     public function add_admin_menu() {
-        add_options_page(
-            'Cache Scheduler',
-            'Cache Scheduler',
-            'manage_options',
-            'staipa-cache-scheduler',
-            [$this, 'settings_page']
-        );
+        Staipa_Menu::pagina( 'Cache Scheduler', 'Cache Scheduler', 'manage_options', 'staipa-cache-scheduler', [$this, 'settings_page'], 21 );
     }
 
     public function register_settings() {

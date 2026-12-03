@@ -1,6 +1,6 @@
 # Staipa Prestazioni
 
-Plugin WordPress che rende il sito più leggero e veloce. Ogni funzione è un **modulo** con il suo interruttore in **Impostazioni → Staipa Prestazioni**, dove trovi anche la guida.
+Plugin WordPress che rende il sito più leggero e veloce. Ogni funzione è un **modulo** con il suo interruttore in **Staipa → Prestazioni**, dove trovi anche la guida.
 
 I moduli che si appoggiano a un altro plugin compaiono tra quelli attivabili solo se quel plugin è installato e attivo.
 
@@ -26,6 +26,10 @@ Più voci separate da virgola; `tutti` spegne tutti i plugin Staipa.
 ## Da dove viene
 
 Riunisce cinque plugin separati, ora archiviati: Staipa Caratteri Veloci, Staipa Script Dove Servono, Staipa MathJax solo dove serve, Staipa Cookie Banner Cache, Staipa Fastest Cache Scheduler. Dalla 1.1 l'alleggerimento di FSE Pro (plugin richiesto dai temi del suo produttore) e il preload dei caratteri di Globetrotter Pro sono nel plugin su misura del tema. Usa le stesse impostazioni (le date di svuotamento restano nell'opzione `staipa_cache_dates`). Finché uno dei vecchi plugin è attivo, il modulo corrispondente resta fermo.
+
+## Menù Staipa
+
+Le impostazioni sono nella voce **Staipa** della barra laterale dell'amministrazione, condivisa da tutti i plugin Staipa e aperta su Staipa Git Updater. Il menù è nel file `staipa-menu.php`, uguale in ogni plugin: vale la prima copia caricata. I vecchi indirizzi (Impostazioni → …, Strumenti → …) portano alla pagina nuova.
 
 ## Aggiornamenti
 
