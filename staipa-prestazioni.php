@@ -1,8 +1,8 @@
 <?php
 /**
  * Plugin Name: Staipa Prestazioni
- * Description: Rende il sito più leggero e veloce, una funzione per interruttore: caratteri che non bloccano il testo, CSS e JavaScript dei plugin solo dove servono e, se hai i plugin a cui si appoggiano, MathJax solo dove serve, banner dei cookie che funziona con la cache, FSE Pro alleggerito e svuotamento programmato della cache. Impostazioni e guida in Impostazioni → Staipa Prestazioni.
- * Version: 1.0
+ * Description: Rende il sito più leggero e veloce, una funzione per interruttore: caratteri che non bloccano il testo, CSS e JavaScript dei plugin solo dove servono e, se hai i plugin a cui si appoggiano, MathJax solo dove serve, banner dei cookie che funziona con la cache e svuotamento programmato della cache. Impostazioni e guida in Impostazioni → Staipa Prestazioni.
+ * Version: 1.1
  * Author: Stefano Giolo
  * Author URI: https://www.stefanogiolo.it
  * License: GPLv2 or later
@@ -23,8 +23,8 @@ final class Staipa_Prestazioni {
 	const OPTION = 'staipa_prestazioni';
 	const PAGE   = 'staipa-prestazioni';
 
-	/** Caratteri da scaricare per primi se l'elenco non è mai stato salvato (quelli del tema Globetrotter Pro). */
-	const PRELOAD_PREDEFINITI = "assets/fonts/oswald/Oswald-Bold.woff2\nassets/fonts/roboto/Roboto-Regular.woff2";
+	/** Caratteri da scaricare per primi se l'elenco non è mai stato salvato: nessuno, dipendono dal tema. */
+	const PRELOAD_PREDEFINITI = '';
 
 	/** @var array<string,string> Moduli accesi ma fermi perché è ancora attivo il vecchio plugin. */
 	private static $conflitti = array();
@@ -64,14 +64,6 @@ final class Staipa_Prestazioni {
 				'vecchio'     => 'staipa-cookie-banner-cache/staipa-cookie-banner-cache.php',
 				'richiede'    => array( 'wp-cookie-allow/', 'WeePie Cookie Allow' ),
 				'guida'       => '<ul style="list-style:disc;padding-left:20px"><li>Nessuna impostazione. Serve solo se usi una cache delle pagine (es. WP Fastest Cache).</li><li>Agisce solo sulla richiesta <code>wpca/v1/fetch-layout</code>, che restituisce il testo del banner, uguale per tutti: non c&#039;è nulla da proteggere. Chi ha fatto l&#039;accesso resta soggetto al controllo normale.</li><li>Per provarlo: apri una pagina in finestra anonima il giorno dopo aver svuotato la cache; il banner deve comparire.</li></ul>',
-			),
-			'fse-pro'             => array(
-				'nome'        => 'FSE Pro alleggerito',
-				'descrizione' => 'Carica gli script di FSE Pro solo nelle pagine che usano i suoi blocchi; toglie sempre i file che servono solo all\'editor (si portano dietro React e l\'editor di WordPress); dà un nome leggibile dagli screen reader al pulsante di ricerca in testata.',
-				'vecchio'     => 'staipa-alleggerisci-fse-pro/staipa-alleggerisci-fse-pro.php',
-				'richiede'    => array( 'fse-pro/', 'FSE Pro' ),
-				'tema_blocchi' => true,
-				'guida'       => '<ul style="list-style:disc;padding-left:20px"><li>Nessuna impostazione. Guarda quali blocchi <code>fse-pro/…</code> ci sono nella pagina e toglie gli script degli altri.</li><li>I file <code>inc/blocks/dist/&lt;blocco&gt;/&lt;blocco&gt;.js</code> servono solo all&#039;editor e non vengono mai caricati sul sito pubblico.</li><li>Da amministratore, in fondo al codice sorgente di ogni pagina trovi il commento <code>Staipa Alleggerisci FSE Pro</code> con i blocchi trovati e gli script tolti.</li><li>Se un carosello, una slide o un&#039;animazione di FSE Pro non funziona più, spegni il modulo e segnala la pagina.</li></ul>',
 			),
 			'svuota-cache'        => array(
 				'nome'        => 'Svuotamento programmato della cache',

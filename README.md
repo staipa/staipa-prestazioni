@@ -6,11 +6,10 @@ I moduli che si appoggiano a un altro plugin compaiono tra quelli attivabili sol
 
 | Modulo | Cosa fa | Richiede |
 |---|---|---|
-| `caratteri-veloci` | `font-display: swap` su tutti i caratteri del tema e preload dei caratteri usati in apertura (elenco modificabile) | tema con theme.json |
+| `caratteri-veloci` | `font-display: swap` su tutti i caratteri del tema e preload dei caratteri che scrivi nell'elenco (vuoto all'inizio: dipendono dal tema) | tema con theme.json |
 | `script-dove-servono` | CSS e JS di spoiler, Contact Form 7, Quotes Llama, GN Publisher, Worth The Read, Very Simple Event List e animazioni AOS solo nelle pagine che li usano; toglie `wp-api` dalle pagine pubbliche; Dashicons e Ivory Search caricati senza bloccare la pagina | tema a blocchi |
 | `mathjax` | MathJax solo negli articoli che contengono `[math]` | Youngwhan's Simple Latex |
 | `banner-cookie` | Il banner dei cookie funziona anche con le pagine in cache (codice di sicurezza scaduto) | WeePie Cookie Allow |
-| `fse-pro` | Script di FSE Pro solo dove servono i suoi blocchi, mai i file dell'editor; nome accessibile al pulsante di ricerca | FSE Pro |
 | `svuota-cache` | Svuota tutta la cache in date fisse ogni anno alle 3:00 | WP Fastest Cache |
 
 ## Emergenza
@@ -26,7 +25,7 @@ Più voci separate da virgola; `tutti` spegne tutti i plugin Staipa.
 
 ## Da dove viene
 
-Riunisce sei plugin separati, ora archiviati: Staipa Caratteri Veloci, Staipa Script Dove Servono, Staipa MathJax solo dove serve, Staipa Cookie Banner Cache, Staipa Alleggerisci FSE Pro, Staipa Fastest Cache Scheduler. Usa le stesse impostazioni (le date di svuotamento restano nell'opzione `staipa_cache_dates`). Finché uno dei vecchi plugin è attivo, il modulo corrispondente resta fermo.
+Riunisce cinque plugin separati, ora archiviati: Staipa Caratteri Veloci, Staipa Script Dove Servono, Staipa MathJax solo dove serve, Staipa Cookie Banner Cache, Staipa Fastest Cache Scheduler. Dalla 1.1 l'alleggerimento di FSE Pro (plugin richiesto dai temi del suo produttore) e il preload dei caratteri di Globetrotter Pro sono nel plugin su misura del tema. Usa le stesse impostazioni (le date di svuotamento restano nell'opzione `staipa_cache_dates`). Finché uno dei vecchi plugin è attivo, il modulo corrispondente resta fermo.
 
 ## Aggiornamenti
 
