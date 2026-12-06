@@ -11,6 +11,7 @@ I moduli che si appoggiano a un altro plugin compaiono tra quelli attivabili sol
 | `mathjax` | MathJax solo negli articoli che contengono `[math]` | Youngwhan's Simple Latex |
 | `banner-cookie` | Il banner dei cookie funziona anche con le pagine in cache (codice di sicurezza scaduto) | WeePie Cookie Allow |
 | `svuota-cache` | Svuota tutta la cache in date fisse ogni anno alle 3:00 | WP Fastest Cache |
+| `filtri-subito` | Filtri colore (duotone) stampati all'inizio della pagina: immagini e video filtrati non compaiono per un attimo con i colori originali | (tema a blocchi) |
 
 ## Emergenza
 

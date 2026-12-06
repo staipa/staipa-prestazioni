@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Staipa Prestazioni
  * Description: Rende il sito più leggero e veloce, una funzione per interruttore: caratteri che non bloccano il testo, CSS e JavaScript dei plugin solo dove servono e, se hai i plugin a cui si appoggiano, MathJax solo dove serve, banner dei cookie che funziona con la cache e svuotamento programmato della cache. Impostazioni e guida in Staipa → Prestazioni.
- * Version: 1.2
+ * Version: 1.3
  * Author: Stefano Giolo
  * Author URI: https://www.stefanogiolo.it
  * License: GPLv2 or later
@@ -66,6 +66,13 @@ final class Staipa_Prestazioni {
 				'vecchio'     => 'staipa-cookie-banner-cache/staipa-cookie-banner-cache.php',
 				'richiede'    => array( 'wp-cookie-allow/', 'WeePie Cookie Allow' ),
 				'guida'       => '<ul style="list-style:disc;padding-left:20px"><li>Nessuna impostazione. Serve solo se usi una cache delle pagine (es. WP Fastest Cache).</li><li>Agisce solo sulla richiesta <code>wpca/v1/fetch-layout</code>, che restituisce il testo del banner, uguale per tutti: non c&#039;è nulla da proteggere. Chi ha fatto l&#039;accesso resta soggetto al controllo normale.</li><li>Per provarlo: apri una pagina in finestra anonima il giorno dopo aver svuotato la cache; il banner deve comparire.</li></ul>',
+			),
+			'filtri-subito'       => array(
+				'nome'        => 'Filtri colore subito',
+				'descrizione' => 'Le immagini e i video con un filtro colore (duotone) si vedono subito filtrati: WordPress stampa i filtri in fondo alla pagina e, su una connessione lenta, per un attimo compaiono con i colori originali.',
+				'vecchio'     => '',
+				'tema_blocchi' => true,
+				'guida'       => '<ul style="list-style:disc;padding-left:20px"><li>Nessuna impostazione. Sposta le definizioni SVG dei filtri duotone di WordPress dal fondo della pagina all&#039;apertura di <code>&lt;body&gt;</code>.</li><li>Serve con i temi a blocchi, dove la pagina viene costruita prima di <code>&lt;head&gt;</code> e WordPress sa già quali filtri usa.</li><li>Per provarlo: con la cache svuotata, apri la pagina simulando una rete lenta (strumenti per sviluppatori del browser, scheda Rete). L&#039;immagine o l&#039;anteprima del video deve comparire già con i colori del filtro.</li><li>Se il tema non chiama <code>wp_body_open</code>, i filtri restano in fondo alla pagina come prima.</li></ul>',
 			),
 			'svuota-cache'        => array(
 				'nome'        => 'Svuotamento programmato della cache',
